@@ -28,8 +28,8 @@ control bytes and angle brackets become spaces, so input cannot inject Pico's
 file-play, file-write or synthesis markup. Only the adapter adds a native
 `speed` command. The existing 80..450 provider rate maps to native Pico speed as
 round(rate*100/175); the speech menu independently displays its 1..100% scale.
-Pico's nominal words-per-minute conversion is approximate. Tempo changes inside
-the engine, retaining the 16000 Hz output sample rate.
+Pico's nominal words-per-minute conversion is approximate. The engine changes
+tempo and keeps the 16000 Hz output sample rate.
 
 `NLS_PICO_DATA` overrides the data directory. Otherwise `NLS_AUDIO_ROOT` prefixes
 the normal installed path. Missing language files produce a diagnostic and no
@@ -48,7 +48,7 @@ The build produces a host executable for the tests and a static Cortex-A5/VFPv3-
 hard-float ARM executable with no dynamic-library requirements. Set `QEMU_ARM`
 (for example `qemu-arm`) to also compare host and ARM audio.
 
-The tests synthesize actual audio in all six voices and check native speed,
+The tests synthesize audio in all six voices and check native speed,
 accented input, markup isolation, input limits, missing data, cancellation and the
 ELF properties.
 

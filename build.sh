@@ -43,7 +43,7 @@ cd "$(dirname "$0")"
 ${CXX:-arm-linux-gnueabihf-g++} -static -mcpu=cortex-a5 -mfpu=vfpv3-d16 -mfloat-abi=hard -Wl,--build-id=none objects/*.o -lm -o provider
 EOF
 chmod 755 "$relink/relink.sh"
-printf '%s\n' 'Run sh relink.sh with Debian GCC/G++14 arm-linux-gnueabihf. Set CXX to a compatible compiler that uses modified GNU runtime libraries. The engine and adapter sources are named by the Source field of the package.' > "$relink/README"
+printf '%s\n' 'Run sh relink.sh with Debian GCC/G++ 14 arm-linux-gnueabihf. Set CXX to a compatible compiler that uses modified GNU runtime libraries. The engine and adapter sources are named by the Source field of the package.' > "$relink/README"
 (cd "$relink" && LC_ALL=C sha256sum README relink.sh objects/* > SHA256SUMS)
 tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -C "$relink" -cf - . | gzip -n > "$out/relink.tar.gz"
 rm -rf "$relink"
